@@ -1,0 +1,90 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:map="using:RouteMap.Desktop.Controls"
+        xmlns:vm="using:RouteMap.Desktop.ViewModels"
+        xmlns:core="using:RouteMap.Core"
+        x:Class="RouteMap.Desktop.MainWindow"
+        x:Name="Root" x:DataType="vm:MainWindowViewModel" x:CompileBindings="True"
+        Title="Карта маршрутов" Width="1180" Height="780" MinWidth="900" MinHeight="600"
+        Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Padding="20,16" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="2" VerticalAlignment="Center">
+          <TextBlock Text="Карта маршрутов" FontSize="22" FontWeight="SemiBold" />
+          <TextBlock Text="Точки, линии и зоны из GeoJSON" Classes="muted" FontSize="12" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" IsEnabled="{Binding IsIdle}" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Button Content="+ GeoJSON" Classes="primary" Command="{Binding OpenGeoJsonCommand}" ToolTip.Tip="Добавить файлы · ⌘/Ctrl+O" />
+          <Button Content="Сохранить" Command="{Binding SaveStateCommand}" ToolTip.Tip="Сохранить состояние · ⌘/Ctrl+S" />
+          <Button Content="Открыть состояние" Command="{Binding OpenStateCommand}" ToolTip.Tip="Открыть состояние · ⌘/Ctrl+L" />
+          <Button Content="Экспорт PNG" Command="{Binding ExportCommand}" ToolTip.Tip="Сохранить карту в картинку · ⌘/Ctrl+E" />
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" ColumnDefinitions="280,*" IsEnabled="{Binding IsIdle}">
+      <Border BorderThickness="0,0,1,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <StackPanel Margin="18,18,18,14" Spacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Загруженные файлы" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{Binding LayerCount}" Classes="muted" VerticalAlignment="Center" />
+            </Grid>
+            <Button Content="Показать все объекты" Command="{Binding FitCommand}" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center" ToolTip.Tip="Масштаб по видимым слоям · F / Home" />
+          </StackPanel>
+          <Grid Grid.Row="1">
+            <ListBox ItemsSource="{Binding Workspace.Layers}" SelectedItem="{Binding SelectedLayer, Mode=TwoWay}" Background="Transparent" BorderThickness="0" Padding="8,0" SelectionMode="Single">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="core:MapLayer">
+                  <Grid ColumnDefinitions="Auto,*" Margin="0,7">
+                    <CheckBox IsChecked="{Binding IsVisible, Mode=TwoWay}" VerticalAlignment="Top"
+                              ToolTip.Tip="Показать или скрыть слой" />
+                    <StackPanel Grid.Column="1" Spacing="5" Margin="3,0,0,0">
+                      <StackPanel Orientation="Horizontal" Spacing="7">
+                        <Border Background="{ReflectionBinding Color}" Width="9" Height="9" CornerRadius="5" />
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" MaxWidth="175" FontWeight="Medium" />
+                      </StackPanel>
+                      <TextBlock Text="{Binding Summary}" FontSize="10" Classes="muted" />
+                      <StackPanel Orientation="Horizontal" Spacing="5">
+                        <Button Content="На карте" FontSize="11" Padding="7,4" Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).FitLayerCommand}" CommandParameter="{Binding}" ToolTip.Tip="Показать объекты этого файла" />
+                        <Button Content="Убрать" FontSize="11" Padding="7,4" Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).RemoveLayerCommand}" CommandParameter="{Binding}" ToolTip.Tip="Удалить слой · Delete" />
+                      </StackPanel>
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel IsVisible="{Binding HasNoLayers}" Margin="23,35" Spacing="12" VerticalAlignment="Top">
+              <TextBlock Text="Добавьте GeoJSON" FontSize="17" FontWeight="SemiBold" />
+              <TextBlock Text="Откройте один или несколько файлов с маршрутами и фигурами." TextWrapping="Wrap" Classes="muted" />
+              <Button Content="Загрузить примеры" Command="{Binding LoadDemoCommand}" HorizontalAlignment="Left" />
+            </StackPanel>
+          </Grid>
+          <Border Grid.Row="2" Padding="18,16" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+            <StackPanel Spacing="10">
+              <CheckBox Content="Автомасштаб при загрузке" IsChecked="{Binding AutoFit, Mode=TwoWay}" FontSize="12" />
+              <CheckBox Content="Тёмная тема" IsChecked="{Binding DarkTheme, Mode=TwoWay}" FontSize="12" />
+              <TextBlock Text="Колесо / трекпад — масштаб&#10;Перетаскивание — перемещение" FontSize="11" LineHeight="19" Classes="muted" />
+              <TextBlock Text="openstreetmap.org/copyright" FontSize="10" Classes="muted" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+      <Grid Grid.Column="1">
+        <map:MapControl x:Name="Map" />
+        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="16" Spacing="6">
+          <Button Content="+" Classes="mapButton" Command="{Binding ZoomInCommand}" ToolTip.Tip="Приблизить · +" />
+          <Button Content="−" Classes="mapButton" Command="{Binding ZoomOutCommand}" ToolTip.Tip="Отдалить · −" />
+          <Button Content="⌖" Classes="mapButton" Command="{Binding FitCommand}" ToolTip.Tip="Все объекты · F" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="2" Padding="18,9" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="{Binding Status}" FontSize="12" TextTrimming="CharacterEllipsis" />
+        <TextBlock Text="{Binding ViewPosition}" Grid.Column="1" Margin="16,0,0,0" FontSize="12" Classes="muted" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

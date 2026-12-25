@@ -1,0 +1,9 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "Патриаршие пруды" }, "geometry": { "type": "Point", "coordinates": [37.5927, 55.7641] } },
+    { "type": "Feature", "properties": { "name": "Арбат" }, "geometry": { "type": "Point", "coordinates": [37.5926, 55.7490] } },
+    { "type": "Feature", "properties": { "name": "Храм Христа Спасителя" }, "geometry": { "type": "Point", "coordinates": [37.6053, 55.7447] } },
+    { "type": "Feature", "properties": { "name": "Кремль" }, "geometry": { "type": "Point", "coordinates": [37.6176, 55.7514] } }
+  ]
+}
