@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>financial-analyzer</AssemblyName></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../FinancialAnalyzer.Core/FinancialAnalyzer.Core.csproj" /></ItemGroup>
+</Project>

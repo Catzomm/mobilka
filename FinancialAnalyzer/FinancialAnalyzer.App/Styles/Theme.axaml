@@ -1,0 +1,104 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="PageBrush" Color="#F3F6FB" />
+          <SolidColorBrush x:Key="SidebarBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextBrush" Color="#142138" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#586A84" />
+          <SolidColorBrush x:Key="AccentBrush" Color="#1552C6" />
+          <SolidColorBrush x:Key="AccentTint" Color="#E3EDFF" />
+          <SolidColorBrush x:Key="AccentTextBrush" Color="#174CA9" />
+          <SolidColorBrush x:Key="IncomeBrush" Color="#177253" />
+          <SolidColorBrush x:Key="ExpenseBrush" Color="#B63D4C" />
+          <SolidColorBrush x:Key="BorderBrush" Color="#DFE7F2" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="PageBrush" Color="#0E1624" />
+          <SolidColorBrush x:Key="SidebarBrush" Color="#111D2D" />
+          <SolidColorBrush x:Key="CardBrush" Color="#162235" />
+          <SolidColorBrush x:Key="TextBrush" Color="#F3F6FB" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#A6B6CE" />
+          <SolidColorBrush x:Key="AccentBrush" Color="#245ADD" />
+          <SolidColorBrush x:Key="AccentTint" Color="#1D3762" />
+          <SolidColorBrush x:Key="AccentTextBrush" Color="#B0CDFF" />
+          <SolidColorBrush x:Key="IncomeBrush" Color="#71D0AA" />
+          <SolidColorBrush x:Key="ExpenseBrush" Color="#F29BA6" />
+          <SolidColorBrush x:Key="BorderBrush" Color="#293C57" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource PageBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="32" /><Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="17" /><Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.metric">
+    <Setter Property="FontSize" Value="24" /><Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="TextBlock.metricLabel">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.balance">
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+  </Style>
+  <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="{DynamicResource MutedBrush}" /></Style>
+  <Style Selector="TextBlock.income"><Setter Property="Foreground" Value="{DynamicResource IncomeBrush}" /></Style>
+  <Style Selector="TextBlock.expense"><Setter Property="Foreground" Value="{DynamicResource ExpenseBrush}" /></Style>
+  <Style Selector="Border.card">
+    <Setter Property="Padding" Value="18" /><Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Button">
+    <Setter Property="CornerRadius" Value="8" /><Setter Property="Padding" Value="13,8" />
+    <Setter Property="MinHeight" Value="34" /><Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" /><Setter Property="Foreground" Value="White" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" /><Setter Property="Opacity" Value="0.88" />
+  </Style>
+  <Style Selector="Button.nav">
+    <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="Background" Value="Transparent" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource PageBrush}" />
+  </Style>
+  <Style Selector="Button.nav.current">
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.nav.current /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentTint}" />
+  </Style>
+  <Style Selector="Button.nav.current PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+  </Style>
+  <Style Selector="TextBox"><Setter Property="CornerRadius" Value="8" /></Style>
+  <Style Selector="ComboBox"><Setter Property="CornerRadius" Value="8" /></Style>
+  <Style Selector="DataGridColumnHeader">
+    <Setter Property="Background" Value="{DynamicResource PageBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="DataGrid">
+    <Setter Property="IsReadOnly" Value="True" /><Setter Property="AutoGenerateColumns" Value="False" />
+    <Setter Property="GridLinesVisibility" Value="Horizontal" />
+    <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="RowHeight" Value="39" /><Setter Property="CanUserSortColumns" Value="False" />
+  </Style>
+</Styles>

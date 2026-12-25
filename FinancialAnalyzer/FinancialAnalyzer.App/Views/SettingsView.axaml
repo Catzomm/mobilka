@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="FinancialAnalyzer.App.Views.SettingsView">
+  <ScrollViewer>
+    <StackPanel Margin="28,23" Spacing="14">
+      <TextBlock Classes="title" Text="Настройки" />
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="heading" Text="Оформление" />
+          <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme, Mode=TwoWay}" MinWidth="180" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="heading" Text="Импорт операций" />
+          <TextBlock Classes="muted" Text="Режим категоризации" />
+          <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode, Mode=TwoWay}" MinWidth="180" />
+          <CheckBox IsChecked="{Binding SkipDuplicates, Mode=TwoWay}" Content="Пропускать дубликаты при импорте" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="heading" Text="Управление данными" />
+          <WrapPanel ItemSpacing="9">
+            <Button Content="Создать резервную копию" Command="{Binding BackupCommand}" />
+            <Button Content="Восстановить из копии" Command="{Binding RestoreCommand}" />
+          </WrapPanel>
+          <Separator />
+          <Button Command="{Binding ClearCommand}"><TextBlock Classes="expense" Text="Очистить все данные" /></Button>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,100 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:FinancialAnalyzer.App.Views" x:Class="FinancialAnalyzer.App.Views.MainWindow"
+        Title="Финансовый анализатор" Width="1280" Height="800" MinWidth="980" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+  <Grid>
+    <Grid ColumnDefinitions="214,*" RowDefinitions="*,Auto" IsEnabled="{Binding CanUsePage}">
+      <Border Grid.RowSpan="2" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+        <Grid Margin="14,25,14,14" RowDefinitions="Auto,*">
+          <StackPanel Orientation="Horizontal" Spacing="9" Margin="6,0,0,27">
+            <Border Background="{DynamicResource AccentBrush}" Width="33" Height="33" CornerRadius="9">
+              <TextBlock Text="₽" FontSize="20" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock Text="Финансовый&#10;анализатор" FontSize="15" FontWeight="SemiBold" LineHeight="17" />
+          </StackPanel>
+          <StackPanel Grid.Row="1" Spacing="5">
+            <Button Classes="nav" Classes.current="{Binding IsOverview}" Command="{Binding NavigateCommand}" CommandParameter="Обзор">
+              <StackPanel Orientation="Horizontal" Spacing="10"><PathIcon Width="15" Height="15" Data="{StaticResource OverviewIcon}" /><TextBlock Text="Обзор" /></StackPanel>
+            </Button>
+            <Button Classes="nav" Classes.current="{Binding IsTransactions}" Command="{Binding NavigateCommand}" CommandParameter="Операции">
+              <StackPanel Orientation="Horizontal" Spacing="10"><PathIcon Width="15" Height="15" Data="{StaticResource OperationsIcon}" /><TextBlock Text="Операции" /></StackPanel>
+            </Button>
+            <Button Classes="nav" Classes.current="{Binding IsCategories}" Command="{Binding NavigateCommand}" CommandParameter="Категории">
+              <StackPanel Orientation="Horizontal" Spacing="10"><PathIcon Width="15" Height="15" Data="{StaticResource CategoryIcon}" /><TextBlock Text="Категории" /></StackPanel>
+            </Button>
+            <Button Classes="nav" Classes.current="{Binding IsImport}" Command="{Binding NavigateCommand}" CommandParameter="Импорт CSV">
+              <StackPanel Orientation="Horizontal" Spacing="10"><PathIcon Width="15" Height="15" Data="{StaticResource ImportIcon}" /><TextBlock Text="Импорт CSV" /></StackPanel>
+            </Button>
+            <Button Classes="nav" Classes.current="{Binding IsSettings}" Command="{Binding NavigateCommand}" CommandParameter="Настройки">
+              <StackPanel Orientation="Horizontal" Spacing="10"><PathIcon Width="15" Height="15" Data="{StaticResource SettingsIcon}" /><TextBlock Text="Настройки" /></StackPanel>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Grid.Column="1">
+        <views:OverviewView IsVisible="{Binding IsOverview}" />
+        <views:TransactionsView x:Name="TransactionsPage" IsVisible="{Binding IsTransactions}" />
+        <views:CategoriesView IsVisible="{Binding IsCategories}" />
+        <views:ImportView IsVisible="{Binding IsImport}" />
+        <views:SettingsView IsVisible="{Binding IsSettings}" />
+      </Grid>
+      <Border Grid.Column="1" Grid.Row="1" Padding="28,8" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+        <TextBlock Text="{Binding Status}" Classes="muted" TextWrapping="Wrap" AutomationProperties.Name="Статус" />
+      </Border>
+    </Grid>
+    <Border Background="#920B0E15" IsVisible="{Binding HasDialog}">
+      <Border Classes="card" Width="525" MaxHeight="535" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="23">
+        <ScrollViewer>
+          <StackPanel Spacing="10">
+            <StackPanel Spacing="9" IsVisible="{Binding IsEditingTransaction}">
+              <TextBlock Classes="heading" Text="{Binding TransactionEditor.Title}" />
+              <TextBlock Text="Тип" Classes="muted" />
+              <ComboBox ItemsSource="{Binding TransactionEditor.Types}" SelectedItem="{Binding TransactionEditor.Type, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+              <TextBlock Text="Сумма, ₽" Classes="muted" />
+              <TextBox Text="{Binding TransactionEditor.Amount, Mode=TwoWay}" Watermark="0,00" />
+              <TextBlock Text="Дата" Classes="muted" />
+              <DatePicker SelectedDate="{Binding TransactionEditor.Date, Mode=TwoWay}" />
+              <TextBlock Text="Категория" Classes="muted" />
+              <ComboBox ItemsSource="{Binding TransactionEditor.CategoriesForType}" SelectedItem="{Binding TransactionEditor.Category, Mode=TwoWay}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBlock Text="Описание" Classes="muted" />
+              <TextBox Text="{Binding TransactionEditor.Description, Mode=TwoWay}" Watermark="Необязательно" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Сохранить" Classes="primary" Command="{Binding SaveTransactionCommand}" />
+                <Button Content="Отмена" Command="{Binding CloseDialogCommand}" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Spacing="9" IsVisible="{Binding IsEditingCategory}">
+              <TextBlock Classes="heading" Text="{Binding CategoryEditor.Title}" />
+              <TextBlock Classes="muted" Text="{Binding CategoryEditor.TypeLabel}" />
+              <TextBox Text="{Binding CategoryEditor.Name, Mode=TwoWay}" Watermark="Название категории" />
+              <TextBlock Text="Цвет" Classes="muted" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <ComboBox ItemsSource="{Binding CategoryEditor.Palette}" SelectedItem="{Binding CategoryEditor.SelectedColor, Mode=TwoWay}" PlaceholderText="Палитра" MinWidth="130">
+                  <ComboBox.ItemTemplate><DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="7"><Border Width="13" Height="13" CornerRadius="6" Background="{Binding}" /><TextBlock Text="{Binding}" /></StackPanel>
+                  </DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBox Text="{Binding CategoryEditor.Color, Mode=TwoWay}" Width="140" Watermark="#RRGGBB" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Сохранить" Classes="primary" Command="{Binding SaveCategoryCommand}" />
+                <Button Content="Отмена" Command="{Binding CloseDialogCommand}" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Spacing="12" IsVisible="{Binding IsConfirming}">
+              <TextBlock Classes="heading" Text="Подтверждение" />
+              <TextBlock Text="{Binding Confirmation}" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Подтвердить" Command="{Binding ConfirmCommand}" />
+                <Button Content="Отмена" Classes="primary" Command="{Binding CloseDialogCommand}" />
+              </StackPanel>
+            </StackPanel>
+            <TextBlock Classes="expense" Text="{Binding DialogError}" IsVisible="{Binding HasDialogError}" TextWrapping="Wrap" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Border>
+  </Grid>
+</Window>

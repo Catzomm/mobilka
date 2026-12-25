@@ -1,0 +1,7 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StreamGeometry x:Key="OverviewIcon">M1,1 H7 V7 H1 Z M9,1 H15 V7 H9 Z M1,9 H7 V15 H1 Z M9,9 H15 V15 H9 Z</StreamGeometry>
+  <StreamGeometry x:Key="OperationsIcon">M1,3 H15 V4 H1 Z M1,7 H15 V8 H1 Z M1,11 H15 V12 H1 Z</StreamGeometry>
+  <StreamGeometry x:Key="CategoryIcon">F0 M8,1 L15,8 8,15 1,8 Z M8,3 L13,8 8,13 3,8 Z</StreamGeometry>
+  <StreamGeometry x:Key="ImportIcon">M7,1 H9 V9 L12,6 13,7 8,12 3,7 4,6 7,9 Z M1,13 H15 V15 H1 Z</StreamGeometry>
+  <StreamGeometry x:Key="SettingsIcon">M2,3 H14 V4 H2 Z M2,7 H14 V8 H2 Z M2,11 H14 V12 H2 Z M5,1 H7 V6 H5 Z M9,5 H11 V10 H9 Z M5,9 H7 V14 H5 Z</StreamGeometry>
+</ResourceDictionary>

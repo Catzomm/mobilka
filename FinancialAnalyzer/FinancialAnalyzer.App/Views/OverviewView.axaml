@@ -1,0 +1,114 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:charts="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             x:Class="FinancialAnalyzer.App.Views.OverviewView">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="28,23" Spacing="16">
+      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="14">
+        <TextBlock Classes="title" Text="Обзор финансов" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Classes="primary" Content="+ Добавить операцию"
+                Command="{Binding AddTransactionCommand}" VerticalAlignment="Center" />
+        <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" ItemSpacing="10" LineSpacing="8">
+          <ComboBox ItemsSource="{Binding Periods}" SelectedIndex="{Binding PeriodIndex, Mode=TwoWay}" MinWidth="175" />
+          <StackPanel IsVisible="{Binding CustomPeriod}" Orientation="Horizontal" Spacing="8">
+            <DatePicker SelectedDate="{Binding PeriodStart, Mode=TwoWay}" />
+            <TextBlock Text="—" VerticalAlignment="Center" />
+            <DatePicker SelectedDate="{Binding PeriodEnd, Mode=TwoWay}" />
+          </StackPanel>
+          <ComboBox ItemsSource="{Binding FilterCategories}" SelectedItem="{Binding OverviewCategory, Mode=TwoWay}"
+                    MinWidth="155" MaxWidth="220" AutomationProperties.Name="Категория" />
+          <TextBox Width="220" Watermark="Поиск по описанию" Text="{Binding OverviewQuery, Mode=TwoWay}"
+                   AutomationProperties.Name="Поиск по описанию" />
+          <Button Content="Сбросить" Command="{Binding ResetOverviewFiltersCommand}" IsEnabled="{Binding HasOverviewFilters}" />
+        </WrapPanel>
+      </Grid>
+      <Border Classes="card" Padding="18,16">
+        <Grid ColumnDefinitions="*,Auto,*,Auto,*,Auto,*" ColumnSpacing="14">
+          <StackPanel Spacing="5">
+            <TextBlock Classes="metricLabel" Text="Разница" />
+            <TextBlock Classes="metric balance" Text="{Binding Summary.NetIncome, StringFormat='{}{0:N2} ₽'}"
+                       ToolTip.Tip="{Binding Summary.NetIncome, StringFormat='{}{0:N2} ₽'}" />
+          </StackPanel>
+          <Border Grid.Column="1" Width="1" Background="{DynamicResource BorderBrush}" Margin="0,3" />
+          <StackPanel Grid.Column="2" Spacing="5">
+            <TextBlock Classes="metricLabel" Text="Доходы" />
+            <TextBlock Classes="metric" Text="{Binding Summary.TotalIncome, StringFormat='{}{0:N2} ₽'}"
+                       ToolTip.Tip="{Binding Summary.TotalIncome, StringFormat='{}{0:N2} ₽'}" />
+          </StackPanel>
+          <Border Grid.Column="3" Width="1" Background="{DynamicResource BorderBrush}" Margin="0,3" />
+          <StackPanel Grid.Column="4" Spacing="5">
+            <TextBlock Classes="metricLabel" Text="Расходы" />
+            <TextBlock Classes="metric" Text="{Binding Summary.TotalExpenses, StringFormat='{}{0:N2} ₽'}"
+                       ToolTip.Tip="{Binding Summary.TotalExpenses, StringFormat='{}{0:N2} ₽'}" />
+          </StackPanel>
+          <Border Grid.Column="5" Width="1" Background="{DynamicResource BorderBrush}" Margin="0,3" />
+          <StackPanel Grid.Column="6" Spacing="5">
+            <TextBlock Classes="metricLabel" Text="Расходы в день" />
+            <TextBlock Classes="metric" Text="{Binding Summary.AverageDailyExpenses, StringFormat='{}{0:N2} ₽'}"
+                       ToolTip.Tip="{Binding Summary.AverageDailyExpenses, StringFormat='{}{0:N2} ₽'}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding OverviewIsEmpty}">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="heading" Text="{Binding OverviewEmptyTitle}" />
+          <StackPanel Spacing="10" IsVisible="{Binding !HasOverviewFilters}">
+            <TextBlock Classes="muted" Text="Импортируйте выписку или добавьте операцию вручную." />
+            <Button Content="Перейти к импорту" Command="{Binding NavigateCommand}" CommandParameter="Импорт CSV" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Grid ColumnDefinitions="1.45*,*" ColumnSpacing="12" IsVisible="{Binding HasOverviewData}">
+        <Border Classes="card">
+          <Grid RowDefinitions="Auto,Auto,213" RowSpacing="8">
+            <TextBlock Classes="heading" Text="Доходы и расходы по месяцам" />
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="13">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Border Background="#3978EC" Width="8" Height="8" CornerRadius="4" />
+                <TextBlock Classes="muted" Text="Доходы" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Border Background="#8A9BB8" Width="8" Height="8" CornerRadius="4" />
+                <TextBlock Classes="muted" Text="Расходы" />
+              </StackPanel>
+            </StackPanel>
+            <charts:CartesianChart Grid.Row="2" Series="{Binding MonthlySeries}" XAxes="{Binding MonthAxis}" YAxes="{Binding ValueAxis}" IsVisible="{Binding HasMonthlyChart}" />
+            <TextBlock Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Classes="muted" Text="За этот период есть только переводы" IsVisible="{Binding NoMonthlyChart}" />
+          </Grid>
+        </Border>
+        <Border Grid.Column="1" Classes="card">
+          <Grid RowDefinitions="Auto,152,Auto" RowSpacing="7">
+            <TextBlock Classes="heading" Text="Расходы по категориям" />
+            <charts:PieChart Grid.Row="1" Series="{Binding ExpenseSeries}" IsVisible="{Binding HasExpensesChart}" />
+            <TextBlock Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Classes="muted" Text="Нет положительных расходов" IsVisible="{Binding NoExpensesChart}" />
+            <ScrollViewer Grid.Row="2" MaxHeight="85" HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl ItemsSource="{Binding ExpenseLegend}">
+                <ItemsControl.ItemTemplate><DataTemplate>
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,2">
+                    <Border Background="{Binding Color}" Width="9" Height="9" CornerRadius="5" />
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="2" Text="{Binding Amount}" />
+                  </Grid>
+                </DataTemplate></ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Grid>
+      <Border Classes="card" IsVisible="{Binding HasOverviewData}">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="heading" Text="{Binding OverviewListTitle}" />
+          <DataGrid ItemsSource="{Binding OverviewRows}" Height="231" HeadersVisibility="Column">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Дата" Binding="{Binding Date}" Width="145" />
+              <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*" />
+              <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="*" />
+              <DataGridTemplateColumn Header="Сумма" Width="125"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                <TextBlock Text="{Binding Amount}" Classes.income="{Binding IsIncome}" Classes.expense="{Binding IsExpense}" VerticalAlignment="Center" Margin="8,0" />
+              </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
