@@ -1,0 +1,9 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "Большой театр" }, "geometry": { "type": "Point", "coordinates": [37.6186, 55.7601] } },
+    { "type": "Feature", "properties": { "name": "Малый театр" }, "geometry": { "type": "Point", "coordinates": [37.6201, 55.7598] } },
+    { "type": "Feature", "properties": { "name": "МХТ имени Чехова" }, "geometry": { "type": "Point", "coordinates": [37.6132, 55.7591] } },
+    { "type": "Feature", "properties": { "name": "Театр имени Вахтангова" }, "geometry": { "type": "Point", "coordinates": [37.5945, 55.7495] } }
+  ]
+}
