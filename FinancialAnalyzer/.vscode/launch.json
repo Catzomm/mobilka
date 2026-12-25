@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Финансовый анализатор",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Сборка FinancialAnalyzer",
+      "program": "${workspaceFolder}/FinancialAnalyzer.App/bin/Debug/net10.0/FinancialAnalyzer.App.dll",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

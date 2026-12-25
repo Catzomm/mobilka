@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+TestResults/
+.DS_Store
+*.user
+*.tmp
+*.lock
+**/.ipynb_checkpoints/
+Data/
+local-data/
+*.json
+!global.json
+!.vscode/*.json
+*.csv

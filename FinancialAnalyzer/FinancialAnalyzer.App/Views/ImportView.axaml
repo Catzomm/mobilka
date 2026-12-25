@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="FinancialAnalyzer.App.Views.ImportView">
+  <ScrollViewer>
+    <StackPanel Margin="28,23" Spacing="14">
+      <TextBlock Classes="title" Text="Импорт CSV" />
+      <Border Classes="card" Padding="25">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="heading" Text="Выберите или перетащите CSV-файл" />
+          <TextBlock Classes="muted" Text="Поддерживаются выписки ВТБ и учебный CSV. Разделитель — точка с запятой." TextWrapping="Wrap" />
+          <TextBlock Text="{Binding ImportFileName}" TextTrimming="CharacterEllipsis" />
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <Button Content="Выбрать файл" Command="{Binding PickCsvCommand}" />
+            <Button Content="Импортировать" Classes="primary" Command="{Binding ImportCommand}" />
+          </StackPanel>
+          <TextBlock Classes="expense" Text="{Binding ImportError}" IsVisible="{Binding HasImportError}"
+                     TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding HasImportResult}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="heading" Text="Результат импорта" />
+          <TextBlock Text="{Binding LastImport.TotalCount, StringFormat='Прочитано: {0}'}" />
+          <TextBlock Text="{Binding LastImport.ImportedCount, StringFormat='Импортировано: {0}'}" />
+          <TextBlock Text="{Binding LastImport.DuplicateCount, StringFormat='Дубликатов: {0}'}" />
+          <TextBlock Text="{Binding LastImport.SkippedCount, StringFormat='Пропущено: {0}'}" />
+          <TextBlock Text="{Binding LastImport.Errors.Count, StringFormat='Ошибок: {0}'}" />
+          <ScrollViewer MaxHeight="175">
+            <ItemsControl ItemsSource="{Binding LastImport.Errors}"><ItemsControl.ItemTemplate><DataTemplate>
+              <TextBlock Classes="expense" Text="{Binding}" TextWrapping="Wrap" />
+            </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          </ScrollViewer>
+          <Button Content="Перейти к операциям" Command="{Binding NavigateCommand}" CommandParameter="Операции" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
